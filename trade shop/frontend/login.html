@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="header" id="formHeader">Welcome Back</div>
+
+     <div class="form" id="formContainer">
+        <!-- Default: Login -->
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <a href="/trade shop/index.html"><button onclick="login()">Log In</button></a>
+            <div class="toggle">
+            Don't have an account? <span onclick="toggleForm()">Sign Up</span>
+            </div>
+        </div>
+    </div>
+    <script >
+        let isLogin = true;
+
+function toggleForm() {
+    const formContainer = document.getElementById('formContainer');
+    const formHeader = document.getElementById('formHeader');
+
+    if (isLogin) {
+        // Switch to Sign Up form
+        formHeader.innerText = "Create Your Account";
+        formContainer.innerHTML = `
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <input type="password" id="confirm" placeholder="Confirm Password" required>
+            <label style="font-size:0.8em;">
+                <input type="checkbox" required> I accept terms & policy
+            </label>
+            <button onclick="signup()">Sign Up</button>
+            <div class="toggle">
+                Already have an account? <span onclick="toggleForm()">Log In</span>
+            </div>
+        `;
+    } else {
+        // Switch to Login form
+        formHeader.innerText = "Welcome Back";
+        formContainer.innerHTML = `
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button onclick="login()">Log In</button>
+            <div class="toggle">
+                Don’t have an account? <span onclick="toggleForm()">Sign Up</span>
+            </div>
+        `;
+    }
+
+    isLogin = !isLogin;
+}
+
+function login() {
+    alert("Logging in...");
+}
+
+function signup() {
+    const password = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm').value;
+
+    if (password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+    alert("Signing up...");
+}
+
+    </script>
+</body>
+</html>
